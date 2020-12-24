@@ -13,8 +13,15 @@ accessible: module java.base does not "exports jdk.internal.ref" to unnamed modu
 ```
 
 ### You can eliminate the warning using the following method
-
-1. Defining interfaces
+#### 0. maven dep
+```
+<dependency>
+  <groupId>com.github.harbby</groupId>
+  <artifactId>gadtry</artifactId>
+  <version>1.8.1</version>
+</dependency>
+```
+#### 1. Defining interfaces
 ```
     public static interface Java11PrivateApi
     {
@@ -35,7 +42,7 @@ accessible: module java.base does not "exports jdk.internal.ref" to unnamed modu
                 throws Exception;
     }
 ```
-2. Implementation method
+#### 2. Implementation method
 ```
     /* warring: Don't rely on any user classes here  */
 
@@ -61,7 +68,7 @@ accessible: module java.base does not "exports jdk.internal.ref" to unnamed modu
         }
     }
 ```
-3. Use
+#### 3. Use
 ```
         Java11PrivateApi api = Platform.doPrivileged(Java11PrivateApi.class, new JvmPrivilegeFunctionDemo());
         // show
