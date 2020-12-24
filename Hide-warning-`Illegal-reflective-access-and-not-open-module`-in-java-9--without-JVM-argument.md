@@ -13,6 +13,10 @@ accessible: module java.base does not "exports jdk.internal.ref" to unnamed modu
 ```
 
 ### You can eliminate the warning using the following method
+supported:
+* No An illegal reflective Warring
+* not add jvm options --add-opens= 
+
 #### 0. maven dep
 ```
 <dependency>
