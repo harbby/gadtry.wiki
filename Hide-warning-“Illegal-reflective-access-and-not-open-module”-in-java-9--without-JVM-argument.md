@@ -79,7 +79,7 @@ accessible: module java.base does not "exports jdk.internal.ref" to unnamed modu
 
 ```
 
-## Suggest
+## Notes:
 * Put all the bad methods together as much as possible
 * ***The implementation class cannot depend on any user class***
 
@@ -104,3 +104,8 @@ accessible: module java.base does not "exports jdk.internal.ref" to unnamed modu
         }
     });
 ```
+
+## Details
+sun.misc.Unsafe can be still accessed in JDK 9 - 15 without warnings.
+
+Register the user code as an anonymous inner class of the host class via the 'Unsafe.defineAnonymousClass(hostClass, useMethodCode)' method. You can then obtain host class permissions.
